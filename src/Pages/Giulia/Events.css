@@ -1,0 +1,44 @@
+.events-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 96px 24px 48px;
+}
+
+.events-shell {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
+    padding: 28px;
+    box-shadow: var(--shadow-soft);
+}
+
+.events-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.event-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.event-card:hover {
+    box-shadow: 0 16px 40px rgba(107, 14, 39, 0.15);
+    border-color: var(--brand);
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.event-date {
+    color: var(--brand);
+    font-weight: 600;
+}
