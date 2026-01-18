@@ -1,0 +1,103 @@
+.cause-page {
+    min-height: calc(100vh - 72px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #faf7f8;
+    padding: 40px 20px;
+}
+
+.cause-card {
+    width: 100%;
+    max-width: 900px;
+    background: #fff;
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
+}
+
+/* GRID */
+.cause-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: start; /* 🔑 THIS FIXES IT */
+}
+
+/* LEFT */
+.cause-info h2 {
+    font-size: 2.1rem;
+    color: #6b0e27;
+    margin-bottom: 12px;
+}
+
+.cause-info p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* RIGHT FORM */
+.cause-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cause-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.cause-form input,
+.cause-form textarea,
+.cause-form select {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+}
+
+.cause-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.cause-form input:focus,
+.cause-form textarea:focus,
+.cause-form select:focus {
+    outline: none;
+    border-color: #6b0e27;
+    box-shadow: 0 0 0 2px rgba(107, 14, 39, 0.15);
+}
+
+.cause-form button {
+    margin-top: 18px;
+    align-self: flex-start;
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: none;
+    background: #6b0e27;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.cause-form button:hover {
+    background: #4f0a1e;
+}
+@media (max-width: 768px) {
+    .cause-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cause-info {
+        text-align: center;
+    }
+
+    .cause-form button {
+        align-self: center;
+    }
+}

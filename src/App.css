@@ -1,0 +1,7 @@
+/* you can keep this small; main styling lives in index.css */
+
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}

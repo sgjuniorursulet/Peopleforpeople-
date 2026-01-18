@@ -1,0 +1,235 @@
+.home-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 96px 24px 48px;
+}
+
+.home-shell {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ABSTRACT BACKGROUND + SPOTLIGHT */
+
+.hero-bg-shape {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107, 14, 39, 0.08), transparent 70%);
+    filter: blur(12px);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.hero-spotlight {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+            circle at center,
+            rgba(107, 14, 39, 0.14),
+            transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    left: var(--spot-x);
+    top: var(--spot-y);
+    transition: left 0.12s ease-out, top 0.12s ease-out;
+    mix-blend-mode: multiply;
+}
+
+/* FLOATING PARTICLES */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particles span {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(107, 14, 39, 0.15);
+    animation: float 8s ease-in-out infinite;
+}
+
+.particles span:nth-child(1) {
+    top: 10%;
+    left: 15%;
+}
+.particles span:nth-child(2) {
+    top: 20%;
+    right: 10%;
+    animation-duration: 10s;
+}
+.particles span:nth-child(3) {
+    bottom: 20%;
+    left: 25%;
+    animation-duration: 9s;
+}
+.particles span:nth-child(4) {
+    bottom: 12%;
+    right: 18%;
+    animation-duration: 11s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(-18px);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+}
+
+/* HERO */
+
+.hero-section {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-kicker {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    letter-spacing: 0.18em;
+}
+
+.hero-title {
+    margin-top: 10px;
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.hero-accent {
+    color: var(--brand);
+}
+
+.hero-subtitle {
+    max-width: 600px;
+    margin: 10px auto 0;
+    color: var(--text-muted);
+}
+
+.hero-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* DIVIDER */
+
+.section-divider {
+    position: relative;
+    margin: 40px 0 32px;
+}
+
+/* GRID */
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.home-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-soft);
+    padding: 22px;
+    box-shadow: var(--shadow-soft);
+}
+
+.home-card h3 {
+    margin: 14px 0 6px;
+}
+
+.home-card p {
+    margin: 0 0 10px;
+    color: var(--text-muted);
+}
+
+/* STATS SECTION */
+
+.stats-section {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    padding: 14px 16px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brand);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .home-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .home-page {
+        padding-inline: 16px;
+    }
+
+    .home-shell {
+        padding: 28px 20px;
+    }
+
+    .home-grid,
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+}
